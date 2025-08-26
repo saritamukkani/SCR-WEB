@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Code Review Learning Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>CodeSecure</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#what">What</a></li>
+                <li><a href="#why">Why</a></li>
+                <li><a href="#when-where">When & Where</a></li>
+                <li><a href="#how">How</a></li>
+                <li><a href="#tools">Tools</a></li>
+                <li><a href="#practice">Practice</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Master Secure Code Review</h1>
+            <p>Learn to identify vulnerabilities, secure your applications, and build robust software through comprehensive code analysis.</p>
+            <a href="#what" class="cta-button">Start Learning</a>
+        </div>
+    </section>
+
+    <!-- What is Secure Code Review -->
+    <section id="what" class="section">
+        <div class="container">
+            <h2>What is Secure Code Review?</h2>
+            <div class="content-wrapper">
+                <div class="definition-card">
+                    <div class="icon"></div>
+                    <h3>🔍 Definition</h3>
+                    <p>Secure code review is a systematic examination of source code designed to identify security vulnerabilities, bugs, and weaknesses that could be exploited by attackers. It involves analyzing code logic, data flow, and security controls to ensure the application meets security requirements.</p>
+                </div>
+                
+                <div class="key-aspects">
+                    <h3>Key Aspects of Secure Code Review</h3>
+                    <div class="aspects-grid">
+                        <div class="aspect-item">
+                            <h4>🎯 Systematic Analysis</h4>
+                            <p>Methodical examination of code structure, logic, and security implementations</p>
+                        </div>
+                        <div class="aspect-item">
+                            <h4>🛡️ Vulnerability Detection</h4>
+                            <p>Identifying potential security flaws before they reach production</p>
+                        </div>
+                        <div class="aspect-item">
+                            <h4>📊 Risk Assessment</h4>
+                            <p>Evaluating the severity and impact of discovered security issues</p>
+                        </div>
+                        <div class="aspect-item">
+                            <h4>⚙️ Compliance Verification</h4>
+                            <p>Ensuring code meets security standards and regulatory requirements</p>
+                        </div>
+                        <div class="aspect-item">
+                            <h4>🔍 Contextual Understanding </h4>
+                            <p> Reviewing code with awareness of business logic, architecture, and threat landscape</p>
+                        </div>
+                        <div class="aspect-item">
+                            <h4>🤝 Collaboration & Knowledge Sharing</h4>
+                            <p> Encouraging developer-security teamwork to improve overall code quality and resilience</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-types">
+                    <h3>Types of Code Review</h3>
+                    <div class="types-grid">
+                        <div class="type-card">
+                            <h4>Manual Review</h4>
+                            <p>Human experts examine code for logic flaws, business rule violations, and complex security issues</p>
+                        </div>
+                        <div class="type-card">
+                            <h4>Automated Review</h4>
+                            <p>Tools scan code for known vulnerability patterns, coding standard violations, and common security flaws</p>
+                        </div>
+                        <div class="type-card">
+                            <h4>Hybrid Approach</h4>
+                            <p>Combination of automated tools and manual expertise for comprehensive coverage</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why is it Important -->
+    <section id="why" class="section alt-bg">
+        <div class="container">
+            <h2>Why is Secure Code Review Important?</h2>
+            <div class="content-wrapper">
+                <div class="importance-intro">
+                    <p>Secure code review is critical for building resilient applications and protecting against cyber threats. It serves as the first line of defense against security vulnerabilities.</p>
+                </div>
+
+                <div class="impact-stats">
+                    <div class="stat-card">
+                        <h3>$4.45M</h3>
+                        <p>Average cost of a data breach in 2023</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>94%</h3>
+                        <p>Of security vulnerabilities stem from the top 10 bug types</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>76%</h3>
+                        <p>Of applications have at least one security flaw</p>
+                    </div>
+                    <!-- <div class="stat-card">
+                        <h3>10x</h3>
+                        <p>Cost increase when fixing bugs in production vs development</p>
+                    </div> -->
+                </div>
+
+                <div class="benefits-section">
+                    <h3>Key Benefits</h3>
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">💰</div>
+                            <h4>Cost Reduction</h4>
+                            <p>Identifying and fixing vulnerabilities early in development is significantly cheaper than post-deployment fixes</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🛡️</div>
+                            <h4>Risk Mitigation</h4>
+                            <p>Prevents security breaches, data theft, and compliance violations before they occur</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">📈</div>
+                            <h4>Quality Improvement</h4>
+                            <p>Enhances overall code quality, maintainability, and performance</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🎓</div>
+                            <h4>Team Education</h4>
+                            <p>Helps developers learn secure coding practices and improve their skills</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vulnerability-examples">
+                    <h3>Common Vulnerability Examples</h3>
+                    <div class="vuln-showcase">
+                        <div class="vuln-example">
+                            <h4>🔴 SQL Injection</h4>
+                            <div class="code-comparison">
+                                <div class="vulnerable-code">
+                                    <h5>❌ Vulnerable</h5>
+                                    <code>query = "SELECT * FROM users WHERE id = " + userId;</code>
+                                </div>
+                                <div class="secure-code">
+                                    <h5>✅ Secure</h5>
+                                    <code>PreparedStatement stmt = conn.prepareStatement("SELECT * FROM users WHERE id = ?");
+stmt.setInt(1, userId);</code>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="vuln-example">
+                            <h4>🔴 Cross-Site Scripting (XSS)</h4>
+                            <div class="code-comparison">
+                                <div class="vulnerable-code">
+                                    <h5>❌ Vulnerable</h5>
+                                    <code>element.innerHTML = userInput;</code>
+                                </div>
+                                <div class="secure-code">
+                                    <h5>✅ Secure</h5>
+                                    <code>element.textContent = userInput;</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- When and Where to Apply -->
+    <section id="when-where" class="section">
+        <div class="container">
+            <h2>When & Where to Apply Secure Code Review</h2>
+            <div class="content-wrapper">
+                <div class="when-where-grid">
+                    <div class="when-section">
+                        <h3>⏰ When to Perform Reviews</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>During Development</h4>
+                                    <p>Continuous review as code is written, integrated into daily workflow</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Pre-Commit</h4>
+                                    <p>Before code is committed to version control systems</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Pull/Merge Requests</h4>
+                                    <p>During code review process before merging to main branch</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Pre-Release</h4>
+                                    <p>Before major releases and deployments to production</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>Post-Incident</h4>
+                                    <p>After security incidents to prevent similar issues</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="where-section">
+                        <h3>🌍 Where to Apply Reviews</h3>
+                        <div class="application-areas">
+                            <div class="area-category">
+                                <h4>Web Applications</h4>
+                                <ul>
+                                    <li>Frontend JavaScript code</li>
+                                    <li>Backend API implementations</li>
+                                    <li>Authentication & authorization</li>
+                                    <li>Data validation routines</li>
+                                </ul>
+                            </div>
+                            <div class="area-category">
+                                <h4>Mobile Applications</h4>
+                                <ul>
+                                    <li>iOS and Android native apps</li>
+                                    <li>Cross-platform frameworks</li>
+                                    <li>API communication layers</li>
+                                    <li>Local data storage</li>
+                                </ul>
+                            </div>
+                            <div class="area-category">
+                                <h4>Enterprise Systems</h4>
+                                <ul>
+                                    <li>Microservices architecture</li>
+                                    <li>Database access layers</li>
+                                    <li>Integration points</li>
+                                    <li>Legacy system interfaces</li>
+                                </ul>
+                            </div>
+                            <div class="area-category">
+                                <h4>Cloud & DevOps</h4>
+                                <ul>
+                                    <li>Infrastructure as Code</li>
+                                    <li>Container configurations</li>
+                                    <li>CI/CD pipeline scripts</li>
+                                    <li>Cloud service configurations</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="integration-strategies">
+                    <h3>Integration Strategies</h3>
+                    <div class="strategies-grid">
+                        <div class="strategy-card">
+                            <h4>🔄 Continuous Integration</h4>
+                            <p>Automated security checks in CI/CD pipelines with immediate feedback</p>
+                        </div>
+                        <div class="strategy-card">
+                            <h4>👥 Peer Review Process</h4>
+                            <p>Mandatory security review by team members before code approval</p>
+                        </div>
+                        <div class="strategy-card">
+                            <h4>🎯 Risk-Based Approach</h4>
+                            <p>Focus reviews on high-risk components and critical business logic</p>
+                        </div>
+                        <!-- <div class="strategy-card">
+                            <h4>📋 Checklist-Driven</h4>
+                            <p>Standardized security checklists ensure consistent review quality</p>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Perform Secure Code Review -->
+    <section id="how" class="section alt-bg">
+        <div class="container">
+            <h2>How to Perform Secure Code Review</h2>
+            <div class="content-wrapper">
+                <div class="methodology-overview">
+                    <p>A systematic approach to secure code review ensures comprehensive coverage and consistent results. Follow this structured methodology for effective security analysis.</p>
+                </div>
+
+                <div class="process-flow">
+                    <h3>Review Process Flow</h3>
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Preparation Phase</h4>
+                                <ul>
+                                    <li>Understand application architecture</li>
+                                    <li>Identify critical components</li>
+                                    <li>Gather security requirements</li>
+                                    <li>Set up review environment</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Automated Analysis</h4>
+                                <ul>
+                                    <li>Run SAST tools</li>
+                                    <li>Analyze dependency vulnerabilities</li>
+                                    <li>Check coding standards compliance</li>
+                                    <li>Generate initial findings report</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Manual Review</h4>
+                                <ul>
+                                    <li>Focus on business logic</li>
+                                    <li>Review authentication flows</li>
+                                    <li>Analyze data handling</li>
+                                    <li>Check error handling</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Documentation & Follow-up</h4>
+                                <ul>
+                                    <li>Document all findings</li>
+                                    <li>Prioritize by risk level</li>
+                                    <li>Provide remediation guidance</li>
+                                    <li>Track resolution progress</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="review-checklist">
+                    <h3>Security Review Checklist</h3>
+                    <div class="checklist-categories">
+                        <div class="checklist-category">
+                            <h4>🔐 Authentication & Authorization</h4>
+                            <div class="checklist-items">
+                                <label class="checklist-item">
+                                    <input type="checkbox">
+                                    <span>Strong password policies implemented</span>
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox">
+                                    <span>Multi-factor authentication supported</span>
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox">
+                                    <span>Session management secure</span>
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox">
+                                    <span>Authorization checks at all endpoints</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="checklist-category">
+                            <h4>📝 Input Validation</h4>
+                            <div class="checklist-items">
+                                <label class="checklist-item">
+                                    <input type="checkbox">
+                                    <span>All user inputs validated</span>
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox">
+                                    <span>SQL injection prevention</span>
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox">
+                                    <span>XSS protection implemented</span>
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox">
+                                    <span>File upload restrictions</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="checklist-category">
+                            <h4>🔒 Data Protection</h4>
+                            <div class="checklist-items">
+                                <label class="checklist-item">
+                                    <input type="checkbox">
+                                    <span>Sensitive data encrypted</span>
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox">
+                                    <span>Secure communication (HTTPS)</span>
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox">
+                                    <span>No hardcoded secrets</span>
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox">
+                                    <span>Proper key management</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="checklist-category">
+                            <h4>⚠️ Error Handling</h4>
+                            <div class="checklist-items">
+                                <label class="checklist-item">
+                                    <input type="checkbox">
+                                    <span>No sensitive info in error messages</span>
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox">
+                                    <span>Proper exception handling</span>
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox">
+                                    <span>Security events logged</span>
+                                </label>
+                                <label class="checklist-item">
+                                    <input type="checkbox">
+                                    <span>Fail-safe defaults</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+                <div class="best-practices">
+                    <h3>Review Best Practices</h3>
+                    <div class="practices-grid">
+                        <div class="practice-card">
+                            <h4>🎯 Focus Areas</h4>
+                            <p>Prioritize high-risk components like authentication, data processing, and external integrations</p>
+                        </div>
+                        <div class="practice-card">
+                            <h4>👥 Collaborative Approach</h4>
+                            <p>Involve multiple reviewers with different expertise areas for comprehensive coverage</p>
+                        </div>
+                        <div class="practice-card">
+                            <h4>📚 Continuous Learning</h4>
+                            <p>Stay updated with latest security threats, vulnerabilities, and mitigation techniques</p>
+                        </div>
+                        <div class="practice-card">
+                            <h4>🔄 Iterative Process</h4>
+                            <p>Regular reviews throughout development lifecycle, not just at the end</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools" class="section">
+        <div class="container">
+            <h2>Tools for Secure Code Review</h2>
+            <div class="content-wrapper">
+                <div class="tools-intro">
+                    <p>Effective secure code review combines automated tools with manual expertise. Here are the essential tools categorized by their primary function and use case.</p>
+                </div>
+
+                <div class="tools-categories">
+                    <div class="tool-category">
+                        <h3>🔍 Static Analysis Security Testing (SAST)</h3>
+                        <div class="tools-grid">
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <h4>SonarQube</h4>
+                                    <span class="tool-type">Enterprise</span>
+                                </div>
+                                <p>Comprehensive code quality and security analysis platform supporting 25+ programming languages with advanced vulnerability detection.</p>
+                                <div class="tool-features">
+                                    <span class="feature">Multi-language Support</span>
+                                    <span class="feature">CI/CD Integration</span>
+                                    <span class="feature">Quality Gates</span>
+                                    <span class="feature">Technical Debt Tracking</span>
+                                </div>
+                            </div>
+                            
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <h4>Checkmarx</h4>
+                                    <span class="tool-type">Enterprise</span>
+                                </div>
+                                <p>Enterprise-grade SAST solution with advanced vulnerability detection, remediation guidance, and compliance reporting.</p>
+                                <div class="tool-features">
+                                    <span class="feature">Advanced Analytics</span>
+                                    <span class="feature">IDE Integration</span>
+                                    <span class="feature">Compliance Reports</span>
+                                    <span class="feature">Custom Rules</span>
+                                </div>
+                            </div>
+                            
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <h4>Semgrep</h4>
+                                    <span class="tool-type">Open Source</span>
+                                </div>
+                                <p>Fast, open-source static analysis tool with customizable rules and patterns for finding security vulnerabilities.</p>
+                                <div class="tool-features">
+                                    <span class="feature">Custom Rules</span>
+                                    <span class="feature">Fast Scanning</span>
+                                    <span class="feature">Pattern Matching</span>
+                                    <span class="feature">Community Rules</span>
+                                </div>
+                            </div>
+                            
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <h4>CodeQL</h4>
+                                    <span class="tool-type">GitHub Native</span>
+                                </div>
+                                <p>GitHub's semantic code analysis engine for finding security vulnerabilities using query-based analysis.</p>
+                                <div class="tool-features">
+                                    <span class="feature">Semantic Analysis</span>
+                                    <span class="feature">Query Language</span>
+                                    <span class="feature">GitHub Integration</span>
+                                    <span class="feature">Free for OSS</span>
+                                </div>
+                            </div>
+
+                                <div class="tool-card">
+                                <div class="tool-header">
+                                    <h4>Bandit</h4>
+                                    <span class="tool-type">Open Source</span>
+                                </div>
+                                <p>Lightweight static analysis tool for Python that detects common security issues in Python codebases.</p>
+                                <div class="tool-features">
+                                    <span class="feature">Python</span>
+                                    <span class="feature">Fast Analysis</span>
+                                    <span class="feature">Simple Integration</span>
+                                    <span class="feature">Open Source</span>
+                                </div>
+                            </div>
+                                
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <h4>Fortify</h4>
+                                    <span class="tool-type">Enterprise</span>
+                                </div>
+                                <p>Comprehensive SAST platform for enterprise environments with deep language support, advanced reporting, and remediation insights.</p>
+                                <div class="tool-features">
+                                    <span class="feature">Deep Language Support</span>
+                                    <span class="feature">IDE Integration</span>
+                                    <span class="feature">Compliance Mapping</span>
+                                    <span class="feature">Detailed Reporting</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-category">
+                        <h3>🔌 IDE Plugins & Extensions</h3>
+                        <div class="tools-grid">
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <h4>SonarLint</h4>
+                                    <span class="tool-type">Free</span>
+                                </div>
+                                <p>IDE plugin providing real-time feedback on code quality and security issues as you write code.</p>
+                                <div class="tool-features">
+                                    <span class="feature">Real-time Analysis</span>
+                                    <span class="feature">Multiple IDEs</span>
+                                    <span class="feature">Instant Feedback</span>
+                                    <span class="feature">Rule Customization</span>
+                                </div>
+                            </div>
+                            
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <h4>Snyk Code</h4>
+                                    <span class="tool-type">Developer-First</span>
+                                </div>
+                                <p>Developer-friendly security tool that finds and fixes vulnerabilities with AI-powered suggestions.</p>
+                                <div class="tool-features">
+                                    <span class="feature">AI-Powered Fixes</span>
+                                    <span class="feature">IDE Integration</span>
+                                    <span class="feature">Dependency Scanning</span>
+                                    <span class="feature">Cloud Native</span>
+                                </div>
+                            </div>
+
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <h4>DeepCode</h4>
+                                    <span class="tool-type">AI-Powered</span>
+                                </div>
+                                <p>AI-powered code review tool that learns from millions of commits to suggest security improvements.</p>
+                                <div class="tool-features">
+                                    <span class="feature">Machine Learning</span>
+                                    <span class="feature">Context-Aware</span>
+                                    <span class="feature">Multi-Language</span>
+                                    <span class="feature">Cloud-Based</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-category">
+                        <h3>🎯 Language-Specific Tools</h3>
+                        <div class="tools-grid">
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <h4>ESLint Security</h4>
+                                    <span class="tool-type">Python</span>
+                                </div>
+                                <p>Python-focused security linter that identifies common security issues in Python code.</p>
+                                <div class="tool-features">
+                                    <span class="feature">ESLint Plugin</span>
+                                    <span class="feature">Node.js Focus</span>
+                                    <span class="feature">Custom Rules</span>
+                                    <span class="feature">CI Integration</span>
+                                </div>
+                            </div>
+                            
+                            <!-- <div class="tool-card">
+                                <div class="tool-header">
+                                    <h4>ESLint Security</h4>
+                                    <span class="tool-type">JavaScript</span>
+                                </div>
+                                <p>JavaScript security rules for ESLint to catch common JS/Node.js security vulnerabilities.</p>
+                                <div class="tool-features">
+                                    <span class="feature">ESLint Plugin</span>
+                                    <span class="feature">Node.js Focus</span>
+                                    <span class="feature">Custom Rules</span>
+                                    <span class="feature">CI Integration</span>
+                                </div>
+                            </div> -->
+                            
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <h4>Brakeman</h4>
+                                    <span class="tool-type">Ruby on Rails</span>
+                                </div>
+                                <p>Ruby on Rails security scanner that identifies vulnerabilities specific to Rails applications.</p>
+                                <div class="tool-features">
+                                    <span class="feature">Rails Specific</span>
+                                    <span class="feature">Fast Scanning</span>
+                                    <span class="feature">Open Source</span>
+                                    <span class="feature">Detailed Reports</span>
+                                </div>
+                            </div>
+
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <h4>SpotBugs</h4>
+                                    <span class="tool-type">Java</span>
+                                </div>
+                                <p>Java static analysis tool that finds bugs and security vulnerabilities in Java bytecode.</p>
+                                <div class="tool-features">
+                                    <span class="feature">Bytecode Analysis</span>
+                                    <span class="feature">Security Rules</span>
+                                    <span class="feature">IDE Plugins</span>
+                                    <span class="feature">Maven/Gradle</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tool-category">
+                        <h3>🔧 Specialized Security Tools</h3>
+                        <div class="tools-grid">
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <h4>OWASP Dependency Check</h4>
+                                    <span class="tool-type">Dependency Scanner</span>
+                                </div>
+                                <p>Identifies known vulnerabilities in project dependencies and third-party libraries.</p>
+                                <div class="tool-features">
+                                    <span class="feature">CVE Database</span>
+                                    <span class="feature">Multi-Language</span>
+                                    <span class="feature">CI/CD Ready</span>
+                                    <span class="feature">OWASP Project</span>
+                                </div>
+                            </div>
+                            
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <h4>GitGuardian</h4>
+                                    <span class="tool-type">Secret Scanner</span>
+                                </div>
+                                <p>Detects secrets, API keys, and credentials in source code and git repositories.</p>
+                                <div class="tool-features">
+                                    <span class="feature">Secret Detection</span>
+                                    <span class="feature">Git Integration</span>
+                                    <span class="feature">Real-time Alerts</span>
+                                    <span class="feature">Remediation</span>
+                                </div>
+                            </div>
+
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <h4>TruffleHog</h4>
+                                    <span class="tool-type">Secret Scanner</span>
+                                </div>
+                                <p>Open-source tool for finding secrets accidentally committed to git repositories.</p>
+                                <div class="tool-features">
+                                    <span class="feature">Git History Scan</span>
+                                    <span class="feature">Regex Patterns</span>
+                                    <span class="feature">Entropy Analysis</span>
+                                    <span class="feature">Open Source</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Practice Section -->
+    <section id="practice" class="section alt-bg">
+        <div class="container">
+            <h2>Interactive Practice</h2>
+            <div class="content-wrapper">
+                <div class="practice-intro">
+                    <p>Test your secure code review skills with real-world scenarios. Each question presents actual code snippets with security implications. Select your answer to see detailed explanations.</p>
+                </div>
+                
+                <div class="practice-questions">
+                    <!-- Question 1: SQL Injection -->
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h3>Question 1: SQL Injection Prevention</h3>
+                            <span class="difficulty">Difficulty: Beginner</span>
+                        </div>
+                        <p class="question-text">Which of the following code snippets properly prevents SQL injection attacks?</p>
+                        
+                        <div class="code-options">
+                            <input type="radio" id="q1_option1" name="question1" class="option-input">
+                            <label for="q1_option1" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option A:</strong>
+                                    <!-- <span class="vulnerability-tag high">High Risk</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>String query = "SELECT * FROM users WHERE id = " + request.getParameter("id");
+Statement stmt = connection.createStatement();
+ResultSet rs = stmt.executeQuery(query);</code>
+                                </div>
+                            </label>
+                            <div class="explanation wrong">
+                                <div class="explanation-header">
+                                    <span class="result-icon">❌</span>
+                                    <strong>Incorrect - Vulnerable to SQL Injection</strong>
+                                </div>
+                                <p>This code directly concatenates user input into the SQL query without any sanitization or parameterization. An attacker could inject malicious SQL code by providing input like <code>1; DROP TABLE users; --</code></p>
+                                <div class="attack-example">
+                                    <strong>Attack Example:</strong>
+                                    <code>GET /user?id=1' OR '1'='1' --</code>
+                                    <p>This would return all users instead of just one.</p>
+                                </div>
+                            </div>
+
+                            <input type="radio" id="q1_option2" name="question1" class="option-input">
+                            <label for="q1_option2" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option B:</strong>
+                                    <!-- <span class="vulnerability-tag safe">Secure</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>String query = "SELECT * FROM users WHERE id = ?";
+PreparedStatement stmt = connection.prepareStatement(query);
+stmt.setInt(1, Integer.parseInt(request.getParameter("id")));
+ResultSet rs = stmt.executeQuery();</code>
+                                </div>
+                            </label>
+                            <div class="explanation correct">
+                                <div class="explanation-header">
+                                    <span class="result-icon">✅</span>
+                                    <strong>Correct - Uses Prepared Statements</strong>
+                                </div>
+                                <p>This code uses prepared statements with parameterized queries, which properly separates SQL logic from data. The database treats the parameter as data only, preventing SQL injection attacks.</p>
+                                <div class="security-benefit">
+                                    <strong>Security Benefits:</strong>
+                                    <ul>
+                                        <li>SQL and data are separated at the database level</li>
+                                        <li>Input is automatically escaped</li>
+                                        <li>Type checking prevents invalid data types</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <input type="radio" id="q1_option3" name="question1" class="option-input">
+                            <label for="q1_option3" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option C:</strong>
+                                    <!-- <span class="vulnerability-tag medium">Medium Risk</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>String userId = request.getParameter("id").replace("'", "''");
+String query = "SELECT * FROM users WHERE id = '" + userId + "'";
+Statement stmt = connection.createStatement();
+ResultSet rs = stmt.executeQuery(query);</code>
+                                </div>
+                            </label>
+                            <div class="explanation wrong">
+                                <div class="explanation-header">
+                                    <span class="result-icon">❌</span>
+                                    <strong>Incorrect - Insufficient Protection</strong>
+                                </div>
+                                <p>While this attempts to escape single quotes, it's insufficient protection. Attackers can use other SQL injection techniques that don't rely on quotes, such as UNION attacks or comment-based injections.</p>
+                                <div class="attack-example">
+                                    <strong>Bypass Example:</strong>
+                                    <code>1 UNION SELECT username, password FROM admin_users --</code>
+                                    <p>This attack doesn't use quotes but can still extract sensitive data.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 2: XSS Prevention -->
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h3>Question 2: Cross-Site Scripting (XSS) Prevention</h3>
+                            <span class="difficulty">Difficulty: Beginner</span>
+                        </div>
+                        <p class="question-text">How should user input be displayed in HTML to prevent XSS attacks?</p>
+                        
+                        <div class="code-options">
+                            <input type="radio" id="q2_option1" name="question2" class="option-input">
+                            <label for="q2_option1" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option A:</strong>
+                                    <!-- <span class="vulnerability-tag high">High Risk</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>// JavaScript
+const userComment = getUserInput();
+document.getElementById("comments").innerHTML = userComment;</code>
+                                </div>
+                            </label>
+                            <div class="explanation wrong">
+                                <div class="explanation-header">
+                                    <span class="result-icon">❌</span>
+                                    <strong>Incorrect - Vulnerable to XSS</strong>
+                                </div>
+                                <p>Using <code>innerHTML</code> directly with user input allows script execution if the input contains HTML/JavaScript code. This is a classic XSS vulnerability.</p>
+                                <div class="attack-example">
+                                    <strong>Attack Example:</strong>
+                                    <code>&lt;script&gt;alert('XSS Attack!')&lt;/script&gt;</code>
+                                    <p>This would execute JavaScript in the user's browser.</p>
+                                </div>
+                            </div>
+
+                            <input type="radio" id="q2_option2" name="question2" class="option-input">
+                            <label for="q2_option2" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option B:</strong>
+                                    <!-- <span class="vulnerability-tag safe">Secure</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>// JavaScript
+const userComment = getUserInput();
+document.getElementById("comments").textContent = userComment;</code>
+                                </div>
+                            </label>
+                            <div class="explanation correct">
+                                <div class="explanation-header">
+                                    <span class="result-icon">✅</span>
+                                    <strong>Correct - Uses textContent for Safe Output</strong>
+                                </div>
+                                <p>Using <code>textContent</code> treats the input as plain text and automatically escapes HTML entities, preventing script execution while preserving the user's input as text.</p>
+                                <div class="security-benefit">
+                                    <strong>Security Benefits:</strong>
+                                    <ul>
+                                        <li>Automatic HTML entity encoding</li>
+                                        <li>No script execution possible</li>
+                                        <li>Preserves user input as intended text</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <input type="radio" id="q2_option3" name="question2" class="option-input">
+                            <label for="q2_option3" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option C:</strong>
+                                    <!-- <span class="vulnerability-tag high">High Risk</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>// JavaScript
+const userComment = getUserInput().replace("&lt;script&gt;", "");
+document.getElementById("comments").innerHTML = userComment;</code>
+                                </div>
+                            </label>
+                            <div class="explanation wrong">
+                                <div class="explanation-header">
+                                    <span class="result-icon">❌</span>
+                                    <strong>Incorrect - Blacklist Filtering is Insufficient</strong>
+                                </div>
+                                <p>Blacklist filtering is easily bypassed. There are numerous ways to execute JavaScript beyond the script tag, and attackers can use encoding, case variations, or alternative tags.</p>
+                                <div class="attack-example">
+                                    <strong>Bypass Examples:</strong>
+                                    <code>&lt;img src=x onerror="alert('XSS')"&gt;</code><br>
+                                    <code>&lt;ScRiPt&gt;alert('XSS')&lt;/ScRiPt&gt;</code>
+                                    <p>These would bypass the simple filter and still execute JavaScript.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 3: Password Security -->
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h3>Question 3: Password Security Best Practices</h3>
+                            <span class="difficulty">Difficulty: Intermediate</span>
+                        </div>
+                        <p class="question-text">What is the most secure way to handle password verification in a web application?</p>
+                        
+                        <div class="code-options">
+                            <input type="radio" id="q3_option1" name="question3" class="option-input">
+                            <label for="q3_option1" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option A:</strong>
+                                    <!-- <span class="vulnerability-tag high">Critical Risk</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>// Java
+String inputPassword = request.getParameter("password");
+String storedPassword = getUserPassword(username);
+if (inputPassword.equals(storedPassword)) {
+    // Allow login
+    return "success";
+}</code>
+                                </div>
+                            </label>
+                            <div class="explanation wrong">
+                                <div class="explanation-header">
+                                    <span class="result-icon">❌</span>
+                                    <strong>Incorrect - Plain Text Password Storage</strong>
+                                </div>
+                                <p>Storing and comparing plain text passwords is extremely dangerous. If the database is compromised, all user passwords are immediately exposed to attackers.</p>
+                                <div class="security-risks">
+                                    <strong>Security Risks:</strong>
+                                    <ul>
+                                        <li>Complete password exposure in data breaches</li>
+                                        <li>Internal staff can see user passwords</li>
+                                        <li>No protection against insider threats</li>
+                                        <li>Violates security compliance standards</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <input type="radio" id="q3_option2" name="question3" class="option-input">
+                            <label for="q3_option2" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option B:</strong>
+                                    <!-- <span class="vulnerability-tag high">High Risk</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>// Java
+String inputPassword = request.getParameter("password");
+String inputHash = DigestUtils.md5Hex(inputPassword);
+String storedHash = getUserPasswordHash(username);
+if (inputHash.equals(storedHash)) {
+    // Allow login
+    return "success";
+}</code>
+                                </div>
+                            </label>
+                            <div class="explanation wrong">
+                                <div class="explanation-header">
+                                    <span class="result-icon">❌</span>
+                                    <strong>Incorrect - Weak Hashing Algorithm</strong>
+                                </div>
+                                <p>MD5 is cryptographically broken and vulnerable to rainbow table attacks. It's fast to compute, making brute force attacks feasible, and collision attacks are possible.</p>
+                                <div class="security-risks">
+                                    <strong>Why MD5 is Insecure:</strong>
+                                    <ul>
+                                        <li>Rainbow table attacks can reverse common passwords</li>
+                                        <li>Fast computation enables brute force attacks</li>
+                                        <li>No salt means identical passwords have identical hashes</li>
+                                        <li>Collision vulnerabilities discovered</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <input type="radio" id="q3_option3" name="question3" class="option-input">
+                            <label for="q3_option3" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option C:</strong>
+                                    <!-- <span class="vulnerability-tag safe">Secure</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>// Java
+String inputPassword = request.getParameter("password");
+String storedHashWithSalt = getUserPasswordHash(username);
+if (BCrypt.checkpw(inputPassword, storedHashWithSalt)) {
+    // Allow login
+    return "success";
+}</code>
+                                </div>
+                            </label>
+                            <div class="explanation correct">
+                                <div class="explanation-header">
+                                    <span class="result-icon">✅</span>
+                                    <strong>Correct - Uses BCrypt with Salt</strong>
+                                </div>
+                                <p>BCrypt is a slow, adaptive hash function specifically designed for passwords. It automatically includes salt and is resistant to rainbow table and brute force attacks.</p>
+                                <div class="security-benefit">
+                                    <strong>BCrypt Advantages:</strong>
+                                    <ul>
+                                        <li>Adaptive cost factor slows down brute force attacks</li>
+                                        <li>Automatic salt generation prevents rainbow tables</li>
+                                        <li>Industry standard for password hashing</li>
+                                        <li>Resistant to timing attacks</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 4: Authorization -->
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h3>Question 4: Proper Authorization Implementation</h3>
+                            <span class="difficulty">Difficulty: Intermediate</span>
+                        </div>
+                        <p class="question-text">Which approach properly implements access control for user-specific resources?</p>
+                        
+                        <div class="code-options">
+                            <input type="radio" id="q4_option1" name="question4" class="option-input">
+                            <label for="q4_option1" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option A:</strong>
+                                    <!-- <span class="vulnerability-tag high">High Risk</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>// API Endpoint: GET /api/users/123/documents/456
+@GetMapping("/api/users/{userId}/documents/{docId}")
+public Document getDocument(@PathVariable String docId) {
+    Document doc = documentService.getById(docId);
+    return doc;
+}</code>
+                                </div>
+                            </label>
+                            <div class="explanation wrong">
+                                <div class="explanation-header">
+                                    <span class="result-icon">❌</span>
+                                    <strong>Incorrect - Insecure Direct Object Reference</strong>
+                                </div>
+                                <p>This code suffers from Insecure Direct Object Reference (IDOR). It doesn't verify if the current user should have access to the requested document, allowing unauthorized access to any document by changing the ID.</p>
+                                <div class="attack-example">
+                                    <strong>Attack Scenario:</strong>
+                                    <p>User A can access User B's documents by simply changing the document ID in the URL, even though the user ID in the path suggests ownership.</p>
+                                </div>
+                            </div>
+
+                            <input type="radio" id="q4_option2" name="question4" class="option-input">
+                            <label for="q4_option2" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option B:</strong>
+                                    <!-- <span class="vulnerability-tag safe">Secure</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>@GetMapping("/api/users/{userId}/documents/{docId}")
+public Document getDocument(@PathVariable String docId, Authentication auth) {
+    Document doc = documentService.getById(docId);
+    String currentUserId = auth.getName();
+    
+    if (!doc.getOwnerId().equals(currentUserId)) {
+        throw new AccessDeniedException("Unauthorized access");
+    }
+    return doc;
+}</code>
+                                </div>
+                            </label>
+                            <div class="explanation correct">
+                                <div class="explanation-header">
+                                    <span class="result-icon">✅</span>
+                                    <strong>Correct - Proper Authorization Check</strong>
+                                </div>
+                                <p>This code properly validates that the authenticated user owns the requested document before returning it. It prevents unauthorized access by checking ownership against the current user's identity.</p>
+                                <div class="security-benefit">
+                                    <strong>Security Benefits:</strong>
+                                    <ul>
+                                        <li>Validates user ownership before data access</li>
+                                        <li>Uses authenticated user identity, not URL parameters</li>
+                                        <li>Throws appropriate exception for unauthorized access</li>
+                                        <li>Prevents horizontal privilege escalation</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <input type="radio" id="q4_option3" name="question4" class="option-input">
+                            <label for="q4_option3" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option C:</strong>
+                                    <!-- <span class="vulnerability-tag high">High Risk</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>@GetMapping("/api/users/{userId}/documents/{docId}")
+public Document getDocument(@PathVariable String userId, 
+                          @PathVariable String docId,
+                          HttpServletRequest request) {
+    String requestUserId = request.getParameter("userId");
+    if (userId.equals(requestUserId)) {
+        return documentService.getById(docId);
+    }
+    throw new AccessDeniedException("Unauthorized");
+}</code>
+                                </div>
+                            </label>
+                            <div class="explanation wrong">
+                                <div class="explanation-header">
+                                    <span class="result-icon">❌</span>
+                                    <strong>Incorrect - Client-Controlled Authorization</strong>
+                                </div>
+                                <p>This approach relies on client-controlled data for authorization decisions. An attacker can easily manipulate the request parameters to match the path parameters and gain unauthorized access.</p>
+                                <div class="attack-example">
+                                    <strong>Attack Method:</strong>
+                                    <p>Attacker sends: <code>GET /api/users/123/documents/456?userId=123</code></p>
+                                    <p>The check passes because both userId values match, but the attacker controls both values.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 5: Input Validation -->
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h3>Question 5: Input Validation Best Practices</h3>
+                            <span class="difficulty">Difficulty: Advanced</span>
+                        </div>
+                        <p class="question-text">Which approach provides the most comprehensive input validation for a user registration form?</p>
+                        
+                        <div class="code-options">
+                            <input type="radio" id="q5_option1" name="question5" class="option-input">
+                            <label for="q5_option1" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option A:</strong>
+                                    <!-- <span class="vulnerability-tag medium">Medium Risk</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>// Client-side validation only
+function validateForm() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    if (email.includes('@') && password.length >= 8) {
+        return true;
+    }
+    return false;
+}</code>
+                                </div>
+                            </label>
+                            <div class="explanation wrong">
+                                <div class="explanation-header">
+                                    <span class="result-icon">❌</span>
+                                    <strong>Incorrect - Client-Side Only Validation</strong>
+                                </div>
+                                <p>Client-side validation can be easily bypassed by attackers. It should only be used for user experience, never as the primary security control.</p>
+                                <div class="security-risks">
+                                    <strong>Why This Fails:</strong>
+                                    <ul>
+                                        <li>Attackers can disable JavaScript</li>
+                                        <li>Direct API calls bypass client validation</li>
+                                        <li>Browser developer tools can modify validation</li>
+                                        <li>No server-side protection</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <input type="radio" id="q5_option2" name="question5" class="option-input">
+                            <label for="q5_option2" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option B:</strong>
+                                    <!-- <span class="vulnerability-tag medium">Medium Risk</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>// Server-side basic validation
+@PostMapping("/register")
+public String register(@RequestParam String email, 
+                      @RequestParam String password) {
+    if (email != null && password != null && password.length() >= 8) {
+        userService.createUser(email, password);
+        return "success";
+    }
+    return "error";
+}</code>
+                                </div>
+                            </label>
+                            <div class="explanation wrong">
+                                <div class="explanation-header">
+                                    <span class="result-icon">❌</span>
+                                    <strong>Incorrect - Insufficient Validation</strong>
+                                </div>
+                                <p>While server-side validation is correct, this implementation is too basic. It doesn't validate email format, password complexity, or protect against various injection attacks.</p>
+                                <div class="missing-validations">
+                                    <strong>Missing Validations:</strong>
+                                    <ul>
+                                        <li>Email format validation</li>
+                                        <li>Password complexity requirements</li>
+                                        <li>Input length limits</li>
+                                        <li>Special character handling</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <input type="radio" id="q5_option3" name="question5" class="option-input">
+                            <label for="q5_option3" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option C:</strong>
+                                    <!-- <span class="vulnerability-tag safe">Secure</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>@PostMapping("/register")
+public String register(@Valid @RequestBody UserRegistrationDto dto) {
+    // DTO with comprehensive validation annotations
+    // @Email, @Size, @Pattern, @NotBlank etc.
+    
+    // Additional business logic validation
+    if (userService.emailExists(dto.getEmail())) {
+        throw new ValidationException("Email already exists");
+    }
+    
+    // Sanitize and create user
+    User user = userService.createUser(dto);
+    return "success";
+}</code>
+                                </div>
+                            </label>
+                            <div class="explanation correct">
+                                <div class="explanation-header">
+                                    <span class="result-icon">✅</span>
+                                    <strong>Correct - Comprehensive Server-Side Validation</strong>
+                                </div>
+                                <p>This approach uses a DTO with validation annotations for format checking, plus additional business logic validation. It provides multiple layers of protection against invalid and malicious input.</p>
+                                <div class="security-benefit">
+                                    <strong>Validation Layers:</strong>
+                                    <ul>
+                                        <li>Format validation (@Email, @Pattern)</li>
+                                        <li>Length validation (@Size, @NotBlank)</li>
+                                        <li>Business logic validation (duplicate check)</li>
+                                        <li>Automatic sanitization through DTO binding</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question 6: Session Management -->
+                    <div class="question-card">
+                        <div class="question-header">
+                            <h3>Question 6: Secure Session Management</h3>
+                            <span class="difficulty">Difficulty: Advanced</span>
+                        </div>
+                        <p class="question-text">Which session management implementation provides the best security?</p>
+                        
+                        <div class="code-options">
+                            <input type="radio" id="q6_option1" name="question6" class="option-input">
+                            <label for="q6_option1" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option A:</strong>
+                                    <!-- <span class="vulnerability-tag high">High Risk</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>// Simple session with user ID in cookie
+@PostMapping("/login")
+public ResponseEntity login(@RequestBody LoginDto dto) {
+    User user = authService.authenticate(dto);
+    if (user != null) {
+        Cookie cookie = new Cookie("userId", user.getId().toString());
+        response.addCookie(cookie);
+        return ResponseEntity.ok("Login successful");
+    }
+    return ResponseEntity.status(401).body("Invalid credentials");
+}</code>
+                                </div>
+                            </label>
+                            <div class="explanation wrong">
+                                <div class="explanation-header">
+                                    <span class="result-icon">❌</span>
+                                    <strong>Incorrect - Predictable Session Identifier</strong>
+                                </div>
+                                <p>Using the user ID as a session identifier is extremely dangerous. Attackers can easily guess other users' IDs and impersonate them.</p>
+                                <div class="security-risks">
+                                    <strong>Critical Vulnerabilities:</strong>
+                                    <ul>
+                                        <li>Session fixation attacks possible</li>
+                                        <li>Easy session hijacking by ID guessing</li>
+                                        <li>No session expiration</li>
+                                        <li>Cookie not secured (HTTP/HTTPS)</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <input type="radio" id="q6_option2" name="question6" class="option-input">
+                            <label for="q6_option2" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option B:</strong>
+                                    <!-- <span class="vulnerability-tag medium">Medium Risk</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>@PostMapping("/login")
+public ResponseEntity login(@RequestBody LoginDto dto) {
+    User user = authService.authenticate(dto);
+    if (user != null) {
+        String sessionId = UUID.randomUUID().toString();
+        sessionStore.put(sessionId, user.getId());
+        
+        Cookie cookie = new Cookie("sessionId", sessionId);
+        response.addCookie(cookie);
+        return ResponseEntity.ok("Login successful");
+    }
+    return ResponseEntity.status(401).body("Invalid credentials");
+}</code>
+                                </div>
+                            </label>
+                            <div class="explanation wrong">
+                                <div class="explanation-header">
+                                    <span class="result-icon">❌</span>
+                                    <strong>Incorrect - Missing Security Attributes</strong>
+                                </div>
+                                <p>While using a random session ID is better, this implementation lacks essential security attributes like HttpOnly, Secure, and SameSite flags, making it vulnerable to XSS and CSRF attacks.</p>
+                                <div class="missing-security">
+                                    <strong>Missing Security Features:</strong>
+                                    <ul>
+                                        <li>HttpOnly flag to prevent XSS access</li>
+                                        <li>Secure flag for HTTPS-only transmission</li>
+                                        <li>SameSite attribute for CSRF protection</li>
+                                        <li>Session expiration and renewal</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <input type="radio" id="q6_option3" name="question6" class="option-input">
+                            <label for="q6_option3" class="option-label">
+                                <div class="option-header">
+                                    <strong>Option C:</strong>
+                                    <!-- <span class="vulnerability-tag safe">Secure</span> -->
+                                </div>
+                                <div class="code-block">
+                                    <code>@PostMapping("/login")
+public ResponseEntity login(@RequestBody LoginDto dto, HttpServletRequest request) {
+    User user = authService.authenticate(dto);
+    if (user != null) {
+        // Invalidate existing session to prevent fixation
+        request.getSession().invalidate();
+        
+        // Create new session
+        HttpSession session = request.getSession(true);
+        session.setAttribute("userId", user.getId());
+        session.setMaxInactiveInterval(1800); // 30 minutes
+        
+        // Secure cookie configuration
+        Cookie cookie = new Cookie("JSESSIONID", session.getId());
+        cookie.setHttpOnly(true);
+        cookie.setSecure(true);
+        cookie.setSameSite(Cookie.SameSite.STRICT);
+        cookie.setPath("/");
+        
+        return ResponseEntity.ok("Login successful");
+    }
+    return ResponseEntity.status(401).body("Invalid credentials");
+}</code>
+                                </div>
+                            </label>
+                            <div class="explanation correct">
+                                <div class="explanation-header">
+                                    <span class="result-icon">✅</span>
+                                    <strong>Correct - Comprehensive Session Security</strong>
+                                </div>
+                                <p>This implementation includes all essential session security measures: session invalidation to prevent fixation, secure cookie attributes, proper expiration, and protection against common attacks.</p>
+                                <div class="security-benefit">
+                                    <strong>Security Features:</strong>
+                                    <ul>
+                                        <li>Session fixation prevention</li>
+                                        <li>HttpOnly prevents XSS cookie access</li>
+                                        <li>Secure flag ensures HTTPS-only transmission</li>
+                                        <li>SameSite prevents CSRF attacks</li>
+                                        <li>Automatic session expiration</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-summary">
+                    <h3>Practice Summary</h3>
+                    <p>These questions cover fundamental security concepts that every developer should understand. Regular practice with real-world scenarios helps build the intuition needed to spot security issues during code review.</p>
+                    
+                    <div class="next-steps">
+                        <h4>Continue Learning:</h4>
+                        <ul>
+                            <li>Study the OWASP Top 10 vulnerabilities</li>
+                            <li>Practice with vulnerable applications like DVWA or WebGoat</li>
+                            <li>Join security communities and forums</li>
+                            <li>Take advanced security courses and certifications</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CodeSecure</h3>
+                    <p>Empowering developers to write secure, robust code through comprehensive education and practical training.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#what">What is Secure Review</a></li>
+                        <li><a href="#why">Why It Matters</a></li>
+                        <!-- <li><a href="#when-where">When & Where</a></li> -->
+                        <li><a href="#how">How to Review</a></li>
+                        <li><a href="#tools">Tools</a></li>
+                        <li><a href="#practice">Practice</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://owasp.org/www-project-top-ten/" target="_blank">OWASP Top 10</a></li>
+                        <li><a href="https://cwe.mitre.org/" target="_blank">CWE Database</a></li>
+                        <li><a href="https://owasp.org/www-project-code-review-guide/" target="_blank">OWASP Code Review Guide</a></li>
+                        <li><a href="https://cheatsheetseries.owasp.org/" target="_blank">Security Cheat Sheets</a></li>
+                        <li><a href="https://securecode.wiki/docs/lang/introduction/" target="_blank">Payatu</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Practice Platforms</h4>
+                    <ul>
+                        <li><a href="https://owasp.org/www-project-webgoat/" target="_blank">OWASP WebGoat</a></li>
+                        <li><a href="https://dvwa.co.uk/" target="_blank">DVWA</a></li>
+                        <li><a href="https://portswigger.net/web-security" target="_blank">PortSwigger Academy</a></li>
+                        <li><a href="https://tryhackme.com/" target="_blank">TryHackMe</a></li>
+                        <li><a href="https://securecodingdojo.owasp.org/public/index.html" target="_blank">Secure Coding Dojo</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CodeSecure. Built for educational purposes. Practice secure coding every day!</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
